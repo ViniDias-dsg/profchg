@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Povos Originários e Comunidades Tradicionais · Prof. Carlos Henrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocre:    #c8874a;
+    --ocre-lt: #d4975a;
+    --cream:   #f5ead8;
+    --muted:   #d4c4a8;
+    --dim:     #a89070;
+    --lagoa:   #2e7a6a;
+    --bg:      #140e05;
+    --bg2:     #1c1408;
+    --bg3:     #241a0c;
+    --border:  rgba(200,135,74,0.22);
+    --border-focus: rgba(200,135,74,0.7);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Lato', sans-serif;
+    color: var(--muted);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ── PLANO DE FUNDO ── */
+  .bg-base {
+    position: fixed; inset: 0; z-index: 0;
+    background: linear-gradient(160deg, #2b1a08 0%, #1a0f04 40%, #0d1a10 100%);
+  }
+  .bg-texture {
+    position: fixed; inset: 0; z-index: 0;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c8874a' stroke-width='0.8'%3E%3Cpath d='M60 120 C60 80, 30 70, 10 40'/%3E%3Cpath d='M60 120 C60 80, 90 70, 110 40'/%3E%3Cpath d='M60 100 C60 70, 20 55, 0 20'/%3E%3Cpath d='M60 100 C60 70, 100 55, 120 20'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+  .bg-glow-top {
+    position: fixed; top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px; z-index: 0;
+    background: radial-gradient(ellipse, rgba(180,100,30,0.18) 0%, transparent 70%);
+  }
+  .bg-glow-bottom {
+    position: fixed; bottom: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 350px; z-index: 0;
+    background: radial-gradient(ellipse, rgba(46,122,106,0.18) 0%, transparent 70%);
+  }
+
+  /* Raízes decorativas fixas no rodapé */
+  .roots-fixed {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 200px; z-index: 0;
+    opacity: 0.14; pointer-events: none;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    position: relative; z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,135,74,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 24px;
+  }
+  .header-pill .dots { display: flex; gap: 4px; }
+  .header-pill .dots span {
+    width: 6px; height: 6px; border-radius: 50%; display: block;
+  }
+  .header-pill .dots span:nth-child(1) { background: var(--ocre); }
+  .header-pill .dots span:nth-child(2) { background: #a8c890; }
+  .header-pill .dots span:nth-child(3) { background: var(--lagoa); }
+  .header-pill span.label {
+    font-size: 9.5px; font-weight: 400;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+  }
+  .header h1 em {
+    font-style: normal;
+    color: var(--ocre);
+  }
+
+  .deco-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 20px auto 20px;
+    max-width: 300px;
+  }
+  .deco-divider .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,135,74,0.5));
+  }
+  .deco-divider .line.r {
+    background: linear-gradient(270deg, transparent, rgba(200,135,74,0.5));
+  }
+  .deco-divider .diamond {
+    width: 5px; height: 5px;
+    background: var(--ocre); transform: rotate(45deg);
+  }
+
+  .header .intro {
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .header .intro strong {
+    font-weight: 700; color: var(--cream);
+  }
+
+  /* ── CARD DO FORMULÁRIO ── */
+  .form-card {
+    background: rgba(28, 20, 8, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 44px 48px;
+    backdrop-filter: blur(8px);
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  @media (max-width: 520px) {
+    .form-card { padding: 32px 24px; }
+  }
+
+  /* ── CAMPOS ── */
+  .field-group {
+    margin-bottom: 28px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ocre);
+    margin-bottom: 10px;
+  }
+
+  .field-group .field-hint {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--dim);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field-group input::placeholder,
+  .field-group textarea::placeholder {
+    color: rgba(200,180,150,0.3);
+  }
+
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus {
+    border-color: var(--border-focus);
+    background: rgba(200,135,74,0.06);
+    box-shadow: 0 0 0 3px rgba(200,135,74,0.08);
+  }
+
+  .field-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+
+  /* Select customizado */
+  .select-wrapper {
+    position: relative;
+  }
+  .select-wrapper::after {
+    content: '▾';
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--ocre);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .field-group select option {
+    background: #1c1408;
+    color: var(--cream);
+  }
+
+  /* Checkboxes de comunidade */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 440px) {
+    .checkbox-grid { grid-template-columns: 1fr; }
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .checkbox-item:hover {
+    border-color: rgba(200,135,74,0.45);
+    background: rgba(200,135,74,0.06);
+  }
+  .checkbox-item input[type="checkbox"] {
+    width: 16px; height: 16px;
+    min-width: 16px;
+    padding: 0;
+    accent-color: var(--ocre);
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .checkbox-item span {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .checkbox-item:has(input:checked) {
+    border-color: rgba(200,135,74,0.6);
+    background: rgba(200,135,74,0.1);
+  }
+  .checkbox-item:has(input:checked) span {
+    color: var(--cream);
+  }
+
+  /* Campo "outro" condicional */
+  #outro-field {
+    margin-top: 10px;
+    display: none;
+  }
+  #outro-field.visible { display: block; }
+
+  /* Divisor entre seções */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 32px 0;
+  }
+
+  /* Contato — dois campos lado a lado */
+  .contact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 480px) {
+    .contact-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── BOTÃO ── */
+  .submit-wrap {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 16px 32px;
+    background: var(--ocre);
+    color: #1a0f04;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(200,135,74,0.25);
+  }
+  .btn-submit:hover {
+    background: var(--ocre-lt);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(200,135,74,0.38);
+  }
+  .btn-submit:active { transform: translateY(0); }
+
+  .submit-note {
+    font-size: 11.5px;
+    font-weight: 300;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* ── RODAPÉ DO CARD ── */
+  .card-footer {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card-footer span {
+    font-size: 11px; font-weight: 300;
+    color: var(--dim);
+    letter-spacing: 0.5px;
+  }
+  .card-footer a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--ocre);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(200,135,74,0.3);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .card-footer a:hover {
+    color: var(--ocre-lt);
+    border-color: var(--ocre-lt);
+  }
+
+  /* ── TELA DE SUCESSO ── */
+  #success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.5s ease both;
+  }
+  #success-screen.show { display: block; }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 28px;
+    background: rgba(200,135,74,0.12);
+    border: 2px solid var(--ocre);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  #success-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--cream);
+    margin-bottom: 14px;
+  }
+  #success-screen p {
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  #success-screen p strong { color: var(--cream); font-weight: 700; }
+
+  /* ── ANIMAÇÕES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Plano de fundo -->
+<div class="bg-base"></div>
+<div class="bg-texture"></div>
+<div class="bg-glow-top"></div>
+<div class="bg-glow-bottom"></div>
+
+<svg class="roots-fixed" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#6b4a28" stroke-width="1">
+    <path d="M600 200 C598 165, 594 138, 588 105"/>
+    <path d="M600 200 C602 165, 606 138, 614 105"/>
+    <path d="M590 130 C560 115, 510 110, 450 90"/>
+    <path d="M582 148 C545 138, 490 142, 420 130"/>
+    <path d="M572 165 C525 158, 460 165, 370 155"/>
+    <path d="M560 182 C505 178, 430 188, 300 182"/>
+    <path d="M610 128 C645 112, 700 106, 760 86"/>
+    <path d="M618 146 C658 135, 720 137, 800 124"/>
+    <path d="M628 163 C675 156, 750 160, 860 150"/>
+    <path d="M640 180 C700 176, 790 183, 940 177"/>
+    <path d="M450 90 C445 68, 436 42, 415 14" stroke-width="0.6"/>
+    <path d="M450 90 C452 64, 460 38, 464 0" stroke-width="0.6"/>
+    <path d="M760 86 C764 62, 770 36, 784 8" stroke-width="0.6"/>
+    <path d="M760 86 C756 60, 750 32, 742 0" stroke-width="0.6"/>
+    <!-- lado esquerdo -->
+    <path d="M150 200 C148 165, 144 138, 138 105"/>
+    <path d="M140 130 C110 115, 70 110, 20 90"/>
+    <path d="M132 148 C95 138, 50 142, 0 130"/>
+    <!-- lado direito -->
+    <path d="M1050 200 C1052 165, 1056 138, 1062 105"/>
+    <path d="M1060 128 C1095 112, 1150 106, 1200 86"/>
+    <path d="M1068 146 C1108 135, 1160 137, 1200 124"/>
+  </g>
+</svg>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-pill">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <span class="label">Prof. Carlos Henrique · Direito · Uninassau/AL</span>
+    </div>
+
+    <h1>
+      Sua história<br>tem lugar <em>aqui.</em>
+    </h1>
+
+    <div class="deco-divider">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line r"></div>
+    </div>
+
+    <p class="intro">
+      Se você pertence a um <strong>povo originário ou comunidade tradicional</strong>, preencha este formulário. Não é uma pesquisa complicada — é uma troca. O Prof. Carlos Henrique quer ouvir sua vivência, sem protocolo e sem hierarquia.
+    </p>
+  </div>
+
+  <!-- FORMULÁRIO / TELA DE SUCESSO -->
+  <div class="form-card">
+
+    <!-- Formulário -->
+    <form id="contact-form" novalidate>
+
+      <!-- Nome -->
+      <div class="field-group">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Como você prefere ser chamado(a)" required autocomplete="name">
+      </div>
+
+      <!-- Curso e Período -->
+      <div class="contact-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="curso">Curso</label>
+          <div class="select-wrapper">
+            <select id="curso" name="curso" required>
+              <option value="" disabled selected>Selecione</option>
+              <option>Direito</option>
+              <option>Administração</option>
+              <option>Psicologia</option>
+              <option>Pedagogia</option>
+              <option>Enfermagem</option>
+              <option>Fisioterapia</option>
+              <option>Nutrição</option>
+              <option>Arquitetura e Urbanismo</option>
+              <option>Engenharia Civil</option>
+              <option>Outro</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="periodo">Período</label>
+          <div class="select-wrapper">
+            <select id="periodo" name="periodo" required>
+              <option value="" disabled selected>Selecione</option>
+              <option>1º período</option>
+              <option>2º período</option>
+              <option>3º período</option>
+              <option>4º período</option>
+              <option>5º período</option>
+              <option>6º período</option>
+              <option>7º período</option>
+              <option>8º período</option>
+              <option>9º período</option>
+              <option>10º período</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Comunidade -->
+      <div class="field-group">
+        <label>Com qual povo ou comunidade você se identifica?</label>
+        <p class="field-hint">Pode marcar mais de uma opção.</p>
+        <div class="checkbox-grid">
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Povos Indígenas">
+            <span>🪶 Povos Indígenas</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Povos Quilombolas">
+            <span>✊🏿 Povos Quilombolas</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Povos Ciganos">
+            <span>🌙 Povos Ciganos</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Marisqueiras e Pescadores Artesanais">
+            <span>🎣 Marisqueiras e Pescadores</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Comunidades de Terreiro e Povos de Matriz Africana">
+            <span>🥁 Povos de Matriz Africana</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Ribeirinhos">
+            <span>🌊 Ribeirinhos</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Extrativistas e Agricultores Familiares Tradicionais">
+            <span>🌱 Extrativistas e Agricultores</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comunidade" value="Seringueiros e Raizeiros">
+            <span>🌿 Seringueiros e Raizeiros</span>
+          </label>
+          <label class="checkbox-item" style="grid-column: 1 / -1;">
+            <input type="checkbox" name="comunidade" value="Outro" id="cb-outro">
+            <span>＋ Outro grupo ou comunidade</span>
+          </label>
+        </div>
+        <div id="outro-field">
+          <input type="text" id="outro-texto" name="outro-texto" placeholder="Qual comunidade ou povo?">
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Contato -->
+      <div class="field-group">
+        <label>Seu contato</label>
+        <p class="field-hint">Preencha pelo menos um dos campos abaixo para que o Prof. Carlos Henrique possa te encontrar.</p>
+        <div class="contact-row">
+          <div>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="WhatsApp (com DDD)" autocomplete="tel">
+          </div>
+          <div>
+            <input type="email" id="email" name="email" placeholder="E-mail" autocomplete="email">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- História -->
+      <div class="field-group">
+        <label for="historia">Conta um pouco da sua história <span style="font-weight:300;text-transform:none;letter-spacing:0;font-size:10px;color:var(--dim)">(opcional)</span></label>
+        <p class="field-hint">De onde você vem? Qual é a sua relação com sua comunidade? Pode ser o quanto quiser compartilhar — não existe resposta certa.</p>
+        <textarea id="historia" name="historia" placeholder="Escreva à vontade..."></textarea>
+      </div>
+
+      <!-- Botão -->
+      <div class="submit-wrap">
+        <button type="submit" class="btn-submit">Enviar minha mensagem</button>
+        <p class="submit-note">
+          Suas informações serão usadas apenas para esta conversa.<br>
+          Nada é obrigatório além do seu nome e de um contato.
+        </p>
+      </div>
+
+    </form>
+
+    <!-- Tela de sucesso -->
+    <div id="success-screen">
+      <div class="success-icon">🌿</div>
+      <h2>Mensagem enviada!</h2>
+      <p>Obrigado por compartilhar. O Prof. <strong>Carlos Henrique</strong> vai entrar em contato em breve para combinar uma conversa. Sua história importa aqui.</p>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="card-footer">
+      <span>Prefere falar diretamente?</span>
+      <a href="https://wa.me/5582999518875?text=Oi%2C%20Professor!%20Me%20identifico%20com%20um%20dos%20grupos%20da%20chamada%20dos%20Povos%20Tradicionais%20e%20gostaria%20de%20conversar%20sobre%20o%20tema!" target="_blank">
+        💬 WhatsApp do Professor
+      </a>
+    </div>
+
+  </div><!-- /form-card -->
+
+</div><!-- /page -->
+
+<script>
+  // Mostrar campo "outro" quando marcado
+  document.getElementById('cb-outro').addEventListener('change', function() {
+    const outroField = document.getElementById('outro-field');
+    outroField.classList.toggle('visible', this.checked);
+    if (!this.checked) document.getElementById('outro-texto').value = '';
+  });
+
+  // Submissão do formulário
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const whatsapp = document.getElementById('whatsapp').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const curso = document.getElementById('curso').value;
+    const periodo = document.getElementById('periodo').value;
+
+    // Validação básica
+    if (!nome) {
+      alert('Por favor, informe seu nome.');
+      document.getElementById('nome').focus();
+      return;
+    }
+    if (!whatsapp && !email) {
+      alert('Por favor, informe pelo menos um contato (WhatsApp ou e-mail).');
+      document.getElementById('whatsapp').focus();
+      return;
+    }
+    if (!curso || !periodo) {
+      alert('Por favor, informe seu curso e período.');
+      return;
+    }
+
+    // Coleta as comunidades marcadas
+    const comunidades = Array.from(
+      document.querySelectorAll('input[name="comunidade"]:checked')
+    ).map(cb => cb.value);
+    const outroComunidade = document.getElementById('outro-texto').value.trim();
+    if (outroComunidade) comunidades.push(outroComunidade);
+
+    const historia = document.getElementById('historia').value.trim();
+
+    // Monta mensagem WhatsApp (fallback de envio — adaptar para backend se necessário)
+    const linhasComunidade = comunidades.length
+      ? comunidades.join(', ')
+      : 'Não especificado';
+
+    const msg = encodeURIComponent(
+      `Olá, Professor Carlos Henrique!\n\n` +
+      `*Nome:* ${nome}\n` +
+      `*Curso/Período:* ${curso} – ${periodo}\n` +
+      `*Comunidade(s):* ${linhasComunidade}\n` +
+      (email ? `*E-mail:* ${email}\n` : '') +
+      (historia ? `\n*Um pouco da minha história:*\n${historia}` : '')
+    );
+
+    // Mostra tela de sucesso
+    document.getElementById('contact-form').style.display = 'none';
+    const successScreen = document.getElementById('success-screen');
+    successScreen.classList.add('show');
+
+    // Abre WhatsApp após 1.2s
+    setTimeout(() => {
+      window.open(`https://wa.me/5582999518875?text=${msg}`, '_blank');
+    }, 1200);
+  });
+</script>
+
+</body>
+</html>
